@@ -1,0 +1,19 @@
+[project]
+name = "guru-api"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.116.1",
+    "mangum>=0.19.0",
+    "motor>=3.7.1",
+    "pydantic-settings>=2.10.1",
+    "pydantic[email]>=2.11.7",
+    "pyjwt[crypto]>=2.10.1",
+    "requests>=2.32.5",
+    "uvicorn>=0.35.0",
+    "aiohttp>=3.9.0",
+    "reportlab>=4.0.0",
+    "jinja2>=3.1.0",
+]

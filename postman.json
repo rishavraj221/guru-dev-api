@@ -1,0 +1,833 @@
+{
+  "info": {
+    "name": "Guru Student API",
+    "description": "AI-powered adaptive learning system for DSA students. Complete API collection for testing all endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "version": "1.0.0"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "api_version",
+      "value": "v1",
+      "type": "string"
+    },
+    {
+      "key": "student_id",
+      "value": "",
+      "type": "string",
+      "description": "Will be populated after creating a student"
+    },
+    {
+      "key": "paper_id",
+      "value": "",
+      "type": "string",
+      "description": "Will be populated after generating a daily paper"
+    },
+    {
+      "key": "question_id",
+      "value": "",
+      "type": "string",
+      "description": "Will be populated after creating a question"
+    },
+    {
+      "key": "answer_id",
+      "value": "",
+      "type": "string",
+      "description": "Will be populated after submitting an answer"
+    }
+  ],
+  "auth": {
+    "type": "noauth"
+  },
+  "item": [
+    {
+      "name": "Health & Root",
+      "item": [
+        {
+          "name": "Root Endpoint",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/",
+              "host": ["{{base_url}}"],
+              "path": [""]
+            },
+            "description": "Get API welcome message and basic information"
+          }
+        },
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            },
+            "description": "Check API health status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Students",
+      "item": [
+        {
+          "name": "Create Student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"username\": \"johndoe\",\n  \"preferred_difficulty\": \"Beginner\",\n  \"daily_study_hours\": 4,\n  \"preferred_topics\": [\"Arrays\", \"Linked Lists\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/students/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "students", ""]
+            },
+            "description": "Create a new student account",
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "exec": [
+                    "if (pm.response.code === 200 || pm.response.code === 201) {",
+                    "    const response = pm.response.json();",
+                    "    pm.collectionVariables.set('student_id', response.id);",
+                    "    console.log('Student ID set:', response.id);",
+                    "}"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Get All Students",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/students/?skip=0&limit=100",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "students", ""],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "0"
+                },
+                {
+                  "key": "limit",
+                  "value": "100"
+                }
+              ]
+            },
+            "description": "Get all students with pagination"
+          }
+        },
+        {
+          "name": "Get Student by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/students/{{student_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "students", "{{student_id}}"]
+            },
+            "description": "Get a specific student by ID"
+          }
+        },
+        {
+          "name": "Update Student",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe Updated\",\n  \"email\": \"john.updated@example.com\",\n  \"username\": \"johndoe\",\n  \"preferred_difficulty\": \"Intermediate\",\n  \"daily_study_hours\": 5,\n  \"preferred_topics\": [\"Arrays\", \"Linked Lists\", \"Trees\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/students/{{student_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "students", "{{student_id}}"]
+            },
+            "description": "Update student information"
+          }
+        },
+        {
+          "name": "Get Student Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/students/{{student_id}}/profile",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "students", "{{student_id}}", "profile"]
+            },
+            "description": "Get student learning profile and preferences"
+          }
+        },
+        {
+          "name": "Delete Student",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/students/{{student_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "students", "{{student_id}}"]
+            },
+            "description": "Delete a student account"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Daily Papers",
+      "item": [
+        {
+          "name": "Generate Daily Paper",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/daily-papers/generate/{{student_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "daily-papers", "generate", "{{student_id}}"]
+            },
+            "description": "Generate a new daily paper for a student",
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "exec": [
+                    "if (pm.response.code === 200 || pm.response.code === 201) {",
+                    "    const response = pm.response.json();",
+                    "    pm.collectionVariables.set('paper_id', response.paper.id);",
+                    "    console.log('Paper ID set:', response.paper.id);",
+                    "}"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Get Today's Paper",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/daily-papers/{{student_id}}/today",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "daily-papers", "{{student_id}}", "today"]
+            },
+            "description": "Get today's active paper for a student"
+          }
+        },
+        {
+          "name": "Get Paper History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/daily-papers/{{student_id}}/history?skip=0&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "daily-papers", "{{student_id}}", "history"],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "0"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Get paper history for a student"
+          }
+        },
+        {
+          "name": "Get Paper Questions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/daily-papers/{{paper_id}}/questions",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "daily-papers", "{{paper_id}}", "questions"]
+            },
+            "description": "Get all questions for a specific paper"
+          }
+        },
+        {
+          "name": "Get Paper Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/daily-papers/{{paper_id}}/status",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "daily-papers", "{{paper_id}}", "status"]
+            },
+            "description": "Get the current status of a paper"
+          }
+        },
+        {
+          "name": "Mark Paper Completed",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/daily-papers/{{paper_id}}/complete",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "daily-papers", "{{paper_id}}", "complete"]
+            },
+            "description": "Mark a daily paper as completed"
+          }
+        },
+        {
+          "name": "Download Paper PDF",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/daily-papers/{{paper_id}}/download-pdf",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "daily-papers", "{{paper_id}}", "download-pdf"]
+            },
+            "description": "Download a beautiful PDF of the daily paper questions in university format"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Questions",
+      "item": [
+        {
+          "name": "Create Question",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Reverse an Array\",\n  \"content\": \"Write a function to reverse an array in-place without using extra space.\",\n  \"question_type\": \"code\",\n  \"difficulty\": \"Beginner\",\n  \"topic\": \"Arrays\",\n  \"category\": \"Data Structures\",\n  \"expected_time_minutes\": 15,\n  \"points\": 10,\n  \"expected_keywords\": [\"in-place\", \"two-pointer\", \"swap\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/questions/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "questions", ""]
+            },
+            "description": "Create a new question",
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "exec": [
+                    "if (pm.response.code === 200 || pm.response.code === 201) {",
+                    "    const response = pm.response.json();",
+                    "    pm.collectionVariables.set('question_id', response.id);",
+                    "    console.log('Question ID set:', response.id);",
+                    "}"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Get Questions with Filters",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/questions/?topic=Arrays&difficulty=Beginner&question_type=code&skip=0&limit=20",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "questions", ""],
+              "query": [
+                {
+                  "key": "topic",
+                  "value": "Arrays"
+                },
+                {
+                  "key": "difficulty",
+                  "value": "Beginner"
+                },
+                {
+                  "key": "question_type",
+                  "value": "code"
+                },
+                {
+                  "key": "skip",
+                  "value": "0"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Get questions with optional filtering"
+          }
+        },
+        {
+          "name": "Get Question by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/questions/{{question_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "questions", "{{question_id}}"]
+            },
+            "description": "Get a specific question by ID"
+          }
+        },
+        {
+          "name": "Generate Questions with LLM",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"topics\": [\"Arrays\", \"Linked Lists\"],\n  \"difficulty_distribution\": {\n    \"Beginner\": 3,\n    \"Intermediate\": 2,\n    \"Advanced\": 1\n  },\n  \"question_types\": [\"code\", \"essay\"],\n  \"count\": 6\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/questions/generate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "questions", "generate"]
+            },
+            "description": "Generate questions using LLM for multiple topics"
+          }
+        },
+        {
+          "name": "Get Available Topics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/questions/topics/list",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "questions", "topics", "list"]
+            },
+            "description": "Get list of all available topics with question counts"
+          }
+        },
+        {
+          "name": "Get Difficulty Statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/questions/difficulty-stats",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "questions", "difficulty-stats"]
+            },
+            "description": "Get statistics by difficulty level"
+          }
+        },
+        {
+          "name": "Search Questions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/questions/search?query=array&topic=Arrays&difficulty=Beginner&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "questions", "search"],
+              "query": [
+                {
+                  "key": "query",
+                  "value": "array"
+                },
+                {
+                  "key": "topic",
+                  "value": "Arrays"
+                },
+                {
+                  "key": "difficulty",
+                  "value": "Beginner"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Search questions by text content with filters"
+          }
+        },
+        {
+          "name": "Update Question",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Reverse an Array (Updated)\",\n  \"content\": \"Write a function to reverse an array in-place without using extra space. Consider edge cases.\",\n  \"expected_time_minutes\": 20,\n  \"points\": 12\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/questions/{{question_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "questions", "{{question_id}}"]
+            },
+            "description": "Update an existing question"
+          }
+        },
+        {
+          "name": "Delete Question",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/questions/{{question_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "questions", "{{question_id}}"]
+            },
+            "description": "Delete a question"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Answers",
+      "item": [
+        {
+          "name": "Submit Answer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"student_id\": \"{{student_id}}\",\n  \"question_id\": \"{{question_id}}\",\n  \"daily_paper_id\": \"{{paper_id}}\",\n  \"content\": \"def reverse_array(arr):\\n    left, right = 0, len(arr)-1\\n    while left < right:\\n        arr[left], arr[right] = arr[right], arr[left]\\n        left += 1\\n        right -= 1\\n    return arr\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/answers/",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "answers", ""]
+            },
+            "description": "Submit an answer for evaluation",
+            "event": [
+              {
+                "listen": "test",
+                "script": {
+                  "exec": [
+                    "if (pm.response.code === 200 || pm.response.code === 201) {",
+                    "    const response = pm.response.json();",
+                    "    pm.collectionVariables.set('answer_id', response.id);",
+                    "    console.log('Answer ID set:', response.id);",
+                    "}"
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "name": "Evaluate Answer with LLM",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/answers/{{answer_id}}/evaluate",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "answers", "{{answer_id}}", "evaluate"]
+            },
+            "description": "Evaluate a submitted answer using LLM"
+          }
+        },
+        {
+          "name": "Get Answer Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/answers/{{answer_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "answers", "{{answer_id}}"]
+            },
+            "description": "Get details of a specific answer"
+          }
+        },
+        {
+          "name": "Get Paper Answers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/answers/paper/{{paper_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "answers", "paper", "{{paper_id}}"]
+            },
+            "description": "Get all answers for a specific daily paper"
+          }
+        },
+        {
+          "name": "Get Student Recent Answers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/answers/student/{{student_id}}/recent?limit=20",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "answers", "student", "{{student_id}}", "recent"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Get recent answers for a student"
+          }
+        },
+        {
+          "name": "Update Answer",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"def reverse_array(arr):\\n    # Handle edge cases\\n    if not arr or len(arr) <= 1:\\n        return arr\\n    \\n    left, right = 0, len(arr)-1\\n    while left < right:\\n        arr[left], arr[right] = arr[right], arr[left]\\n        left += 1\\n        right -= 1\\n    return arr\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/answers/{{answer_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "answers", "{{answer_id}}"]
+            },
+            "description": "Update an answer (e.g., for corrections)"
+          }
+        },
+        {
+          "name": "Batch Evaluate Paper Answers",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/answers/batch-evaluate/{{paper_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "answers", "batch-evaluate", "{{paper_id}}"]
+            },
+            "description": "Evaluate all answers for a specific paper"
+          }
+        },
+        {
+          "name": "Delete Answer",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/answers/{{answer_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "answers", "{{answer_id}}"]
+            },
+            "description": "Delete an answer"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Progress Tracking",
+      "item": [
+        {
+          "name": "Get Student Progress Summary",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/progress/{{student_id}}/summary",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "progress", "{{student_id}}", "summary"]
+            },
+            "description": "Get comprehensive progress summary for a student"
+          }
+        },
+        {
+          "name": "Get Student Scores",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/progress/{{student_id}}/scores?limit=30",
+              "host": ["{{api_version}}"],
+              "path": ["api", "{{api_version}}", "progress", "{{student_id}}", "scores"],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "30"
+                }
+              ]
+            },
+            "description": "Get student scores with optional date filtering"
+          }
+        },
+        {
+          "name": "Get Topic Analysis",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/progress/{{student_id}}/topic-analysis?topic=Arrays",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "progress", "{{student_id}}", "topic-analysis"],
+              "query": [
+                {
+                  "key": "topic",
+                  "value": "Arrays"
+                }
+              ]
+            },
+            "description": "Get detailed analysis of student performance by topic"
+          }
+        },
+        {
+          "name": "Get Forgetting Curve Analysis",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/progress/{{student_id}}/forgetting-curve?topic=Arrays",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "progress", "{{student_id}}", "forgetting-curve"],
+              "query": [
+                {
+                  "key": "topic",
+                  "value": "Arrays"
+                }
+              ]
+            },
+            "description": "Get forgetting curve analysis for student's topics"
+          }
+        },
+        {
+          "name": "Get Learning Recommendations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/progress/{{student_id}}/recommendations",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "progress", "{{student_id}}", "recommendations"]
+            },
+            "description": "Get personalized learning recommendations for a student"
+          }
+        },
+        {
+          "name": "Get Student Streak",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/progress/{{student_id}}/streak",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "progress", "{{student_id}}", "streak"]
+            },
+            "description": "Get student's current streak and streak history"
+          }
+        },
+        {
+          "name": "Get Performance Comparison",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/{{api_version}}/progress/{{student_id}}/comparison?compare_with=average",
+              "host": ["{{base_url}}"],
+              "path": ["api", "{{api_version}}", "progress", "{{student_id}}", "comparison"],
+              "query": [
+                {
+                  "key": "compare_with",
+                  "value": "average"
+                }
+              ]
+            },
+            "description": "Compare student performance with benchmarks"
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Set default headers if needed",
+          "pm.request.headers.add({",
+          "    key: 'Accept',",
+          "    value: 'application/json'",
+          "});"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Common test script",
+          "pm.test('Status code is 2xx', function () {",
+          "    pm.expect(pm.response.code).to.be.oneOf([200, 201, 204]);",
+          "});",
+          "",
+          "pm.test('Response has JSON content type', function () {",
+          "    if (pm.response.code !== 204) {",
+          "        pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+          "    }",
+          "});",
+          "",
+          "// Log response for debugging",
+          "if (pm.response.code !== 204) {",
+          "    console.log('Response:', pm.response.json());",
+          "}"
+        ]
+      }
+    }
+  ]
+}
